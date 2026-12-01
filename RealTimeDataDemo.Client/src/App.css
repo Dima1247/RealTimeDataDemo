@@ -1,0 +1,306 @@
+.header {
+  background: var(--black);
+  color: #fff;
+  padding: 20px 32px 0;
+  border-bottom: 4px solid var(--orange);
+}
+
+.header h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.header h1 span {
+  color: var(--orange);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tab {
+  background: transparent;
+  color: #bbb;
+  border: none;
+  padding: 10px 20px;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+}
+
+.tab:hover {
+  color: #fff;
+}
+
+.tab.active {
+  background: var(--orange);
+  color: #fff;
+  font-weight: 600;
+}
+
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--orange-dark);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.danger {
+  background: var(--black);
+}
+
+.btn.danger:hover {
+  background: #333;
+}
+
+.status {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #bbb;
+}
+
+.status.live {
+  color: var(--black);
+}
+
+.status.live::before {
+  background: var(--orange);
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--orange);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.muted {
+  color: var(--gray);
+  margin: 0;
+}
+
+.stat-main {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.stat.small {
+  background: var(--orange-soft);
+  border-radius: 6px;
+  padding: 10px 12px;
+  align-items: flex-start;
+}
+
+.stat.small .stat-value {
+  font-size: 22px;
+}
+
+.table-wrap {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--black);
+  color: #fff;
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 500;
+}
+
+td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.num {
+  text-align: right;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.arrow {
+  margin: 0 6px;
+  color: var(--gray);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eee;
+  color: var(--black);
+}
+
+.badge.Accepted {
+  background: var(--orange-soft);
+  color: var(--orange-dark);
+}
+
+.badge.Confirmed {
+  background: var(--orange);
+  color: #fff;
+}
+
+.badge.Delivered {
+  background: var(--black);
+  color: #fff;
+}
+
+.badge.Completed {
+  background: #fff;
+  color: var(--black);
+  border: 1px solid var(--black);
+}
+
+.badge.Rejected,
+.badge.Failed {
+  background: #e5e5e5;
+  color: var(--gray);
+  text-decoration: line-through;
+}
+
+.add-order {
+  margin-top: 16px;
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.form-row input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.form-error {
+  color: #c0392b;
+  margin: 8px 0 0;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.compare-grid .panel h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.burst {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.burst select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}

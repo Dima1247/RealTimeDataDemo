@@ -1,0 +1,21 @@
+:root {
+  --orange: #f77911;
+  --orange-dark: #d9650a;
+  --orange-soft: #fff1e5;
+  --black: #1a1a1a;
+  --gray: #6b6b6b;
+  --border: #e8e8e8;
+  --bg: #f6f6f6;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--black);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

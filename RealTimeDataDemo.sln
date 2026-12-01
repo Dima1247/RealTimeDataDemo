@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealTimeDataDemo.Core", "RealTimeDataDemo.Core\RealTimeDataDemo.Core.csproj", "{943AE7A6-5E6E-452D-9A6E-0EA072759E21}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealTimeDataDemo.ServerSideEvents", "RealTimeDataDemo.ServerSideEvents\RealTimeDataDemo.ServerSideEvents.csproj", "{6D0E4BCF-0A2D-48E1-8809-0A92BD9B8692}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Web", "Web", "{815E217C-AFE7-4B7B-B787-E780534E978A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealTimeDataDemo.SignalR", "RealTimeDataDemo.SignalR\RealTimeDataDemo.SignalR.csproj", "{08B03F0A-B4C1-4A37-AF3D-6E820219BB71}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{943AE7A6-5E6E-452D-9A6E-0EA072759E21}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{943AE7A6-5E6E-452D-9A6E-0EA072759E21}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{943AE7A6-5E6E-452D-9A6E-0EA072759E21}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{943AE7A6-5E6E-452D-9A6E-0EA072759E21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D0E4BCF-0A2D-48E1-8809-0A92BD9B8692}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D0E4BCF-0A2D-48E1-8809-0A92BD9B8692}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D0E4BCF-0A2D-48E1-8809-0A92BD9B8692}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D0E4BCF-0A2D-48E1-8809-0A92BD9B8692}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08B03F0A-B4C1-4A37-AF3D-6E820219BB71}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08B03F0A-B4C1-4A37-AF3D-6E820219BB71}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08B03F0A-B4C1-4A37-AF3D-6E820219BB71}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08B03F0A-B4C1-4A37-AF3D-6E820219BB71}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{6D0E4BCF-0A2D-48E1-8809-0A92BD9B8692} = {815E217C-AFE7-4B7B-B787-E780534E978A}
+		{08B03F0A-B4C1-4A37-AF3D-6E820219BB71} = {815E217C-AFE7-4B7B-B787-E780534E978A}
+	EndGlobalSection
+EndGlobal
