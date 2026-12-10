@@ -9,16 +9,6 @@ const STATUS_LABEL = { idle: 'Disconnected', connecting: 'Connecting…', live: 
 
 const BURST_RATES = [0, 100, 500, 1000]
 
-const FEATURES: [string, string, string][] = [
-  ['Direction', 'Server → client only', 'Bidirectional (client can invoke hub methods)'],
-  ['Transport', 'Plain HTTP (text/event-stream)', 'WebSocket, falls back to SSE / long polling'],
-  ['Reconnect', 'Built into EventSource', 'withAutomaticReconnect()'],
-  ['Missed events replay', 'Yes, via Last-Event-ID', 'No, needs custom logic'],
-  ['Message format', 'Text frames: event / id / data', 'JSON (or MessagePack) with 0x1E framing'],
-  ['Native AOT', 'Supported (minimal API)', 'Not supported (JIT)'],
-  ['Client library', 'None, browser built-in', '@microsoft/signalr'],
-]
-
 function latencies(samples: Sample[]) {
   return samples.map((s) => s.latencyMs).sort((a, b) => a - b)
 }
@@ -172,29 +162,6 @@ export function ComparisonTab() {
         <TransportCard title="SignalR" status={signalR.status} total={signalR.total} events={signalR.events} samples={signalR.samples} />
       </div>
       <ServerFootprint sse={sseInfo} signalR={signalRInfo} />
-      <section className="panel">
-        <h2>Feature comparison</h2>
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Feature</th>
-                <th>Server Side Events</th>
-                <th>SignalR</th>
-              </tr>
-            </thead>
-            <tbody>
-              {FEATURES.map(([feature, a, b]) => (
-                <tr key={feature}>
-                  <td>{feature}</td>
-                  <td>{a}</td>
-                  <td>{b}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
     </>
   )
 }

@@ -4,7 +4,7 @@ import { SignalRTab } from './tabs/SignalRTab'
 import { ServerSideEventsTab } from './tabs/ServerSideEventsTab'
 import './App.css'
 
-const TABS = ['Server Side Events', 'SignalR', 'Comparison'] as const
+const TABS = ['SignalR', 'Server Side Events', 'Comparison'] as const
 type Tab = (typeof TABS)[number]
 
 function App() {
