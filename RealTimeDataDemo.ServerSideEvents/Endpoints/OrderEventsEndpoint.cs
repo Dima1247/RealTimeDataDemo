@@ -29,7 +29,7 @@ public static class OrderEventsEndpoint
             HttpContext context,
             OrderEventsBroadcaster broadcaster,
             DomainEventStream stream,
-            ServerMetricsService metrics,
+            MetricsService metrics,
             CancellationToken cancellationToken) =>
         {
             long? lastEventId = long.TryParse(context.Request.Headers["Last-Event-ID"], out var id) ? id : null;
@@ -41,7 +41,7 @@ public static class OrderEventsEndpoint
     private static async IAsyncEnumerable<SseItem<string>> Stream(
         OrderEventsBroadcaster broadcaster,
         DomainEventStream stream,
-        ServerMetricsService metrics,
+        MetricsService metrics,
         long? lastEventId,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {

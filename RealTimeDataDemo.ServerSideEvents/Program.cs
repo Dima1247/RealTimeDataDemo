@@ -29,7 +29,7 @@ app.Lifetime.ApplicationStarted.Register(() =>
 });
 
 app.MapOrderEvents();
-app.MapGet("/sse/info", (ServerMetricsService metrics) =>
+app.MapGet("/sse/info", (MetricsService metrics) =>
 {
     return metrics.GetServerInfo("Server Side Events", startupMs);
 });

@@ -5,7 +5,6 @@ using RealTimeDataDemo.Core.Events;
 namespace RealTimeDataDemo.Core.Services;
 
 public sealed class OrderSimulationService(
-    OrderCreationService orderCreation,
     OrderStorageService ordersStorage,
     DomainEventStream stream) : BackgroundService
 {
@@ -29,7 +28,7 @@ public sealed class OrderSimulationService(
                 var city = Cities[Random.Shared.Next(Cities.Length)];
                 var amount = Math.Round((decimal)(Random.Shared.NextDouble() * 490 + 10), 2);
 
-                orderCreation.Create(city, amount);
+                Create(city, amount);
                 nextCreateAt = now + CreateInterval;
             }
 
@@ -44,13 +43,15 @@ public sealed class OrderSimulationService(
         }
     }
 
-    private static TimeSpan GetDelay(OrderStatus status) => status switch
+    public Order Create(string city, decimal amount)
     {
-        OrderStatus.Accepted => ConfirmDelay,
-        OrderStatus.Confirmed => DeliverDelay,
-        OrderStatus.Delivered => FinishDelay,
-        _ => TimeSpan.Zero
-    };
+        var order = Order.Create(Guid.CreateVersion7(), city, amount);
+
+        ordersStorage.Add(order);
+        stream.Append(new OrderCreatedEvent(DateTimeOffset.UtcNow, order.ToModel()));
+
+        return order;
+    }
 
     private void Advance(Order order, DateTimeOffset now)
     {
@@ -58,33 +59,31 @@ public sealed class OrderSimulationService(
 
         switch (previous)
         {
+            case OrderStatus.Accepted when Random.Shared.NextDouble() < 0.8:
+                order.Confirm();
+                break;
             case OrderStatus.Accepted:
-                if (Random.Shared.NextDouble() < 0.8)
-                {
-                    order.Confirm();
-                }
-                else
-                {
-                    order.Reject("Out of stock");
-                }
-
+                order.Reject("Out of stock");
                 break;
             case OrderStatus.Confirmed:
                 order.Deliver();
                 break;
+            case OrderStatus.Delivered when Random.Shared.NextDouble() < 0.8:
+                order.Complete();
+                break;
             case OrderStatus.Delivered:
-                if (Random.Shared.NextDouble() < 0.8)
-                {
-                    order.Complete();
-                }
-                else
-                {
-                    order.Fail("Customer did not accept the delivery");
-                }
-
+                order.Fail("Customer did not accept the delivery");
                 break;
         }
 
         stream.Append(new OrderStatusChangedEvent(now, order.ToModel(), previous, order.Status));
     }
+
+    private static TimeSpan GetDelay(OrderStatus status) => status switch
+    {
+        OrderStatus.Accepted => ConfirmDelay,
+        OrderStatus.Confirmed => DeliverDelay,
+        OrderStatus.Delivered => FinishDelay,
+        _ => TimeSpan.Zero
+    };
 }

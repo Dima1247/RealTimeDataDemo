@@ -4,7 +4,7 @@ using RealTimeDataDemo.Core.Services;
 
 namespace RealTimeDataDemo.SignalR.Hubs;
 
-public sealed class OrderHub(OrderCreationService orderCreation, ServerMetricsService metrics) : Hub
+public sealed class OrderHub(OrderSimulationService orderSimulation, MetricsService metrics) : Hub
 {
     public const string Route = "/hubs/orders";
 
@@ -28,7 +28,7 @@ public sealed class OrderHub(OrderCreationService orderCreation, ServerMetricsSe
     {
         try
         {
-            return orderCreation.Create(city, amount).ToModel();
+            return orderSimulation.Create(city, amount).ToModel();
         }
         catch (ArgumentException ex)
         {

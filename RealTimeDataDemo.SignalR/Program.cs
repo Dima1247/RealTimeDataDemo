@@ -24,7 +24,7 @@ app.Lifetime.ApplicationStarted.Register(() =>
 });
 
 app.MapHub<OrderHub>(OrderHub.Route);
-app.MapGet("/hubs/info", (ServerMetricsService metrics) =>
+app.MapGet("/hubs/info", (MetricsService metrics) =>
 {
     return metrics.GetServerInfo("SignalR", startupMs);
 });

@@ -4,7 +4,7 @@ using RealTimeDataDemo.Core.Models;
 
 namespace RealTimeDataDemo.Core.Services;
 
-public sealed class ServerMetricsService
+public sealed class MetricsService
 {
     private readonly Lock _lock = new();
     private int _connections;

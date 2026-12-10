@@ -33,8 +33,8 @@ function App() {
       </header>
 
       <main className="content">
-        {tab === 'Server Side Events' && <ServerSideEventsTab />}
         {tab === 'SignalR' && <SignalRTab />}
+        {tab === 'Server Side Events' && <ServerSideEventsTab />}
         {tab === 'Comparison' && <ComparisonTab />}
       </main>
     </div>

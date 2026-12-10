@@ -10,12 +10,12 @@ public static class ServiceCollectionExtensions
         this IServiceCollection services)
     {
         services.AddSingleton(new DomainEventStream(capacity: 2000));
-        services.AddSingleton<ServerMetricsService>();
+        services.AddSingleton<MetricsService>();
         services.AddSingleton<OrderStorageService>();
-        services.AddSingleton<OrderCreationService>();
-        services.AddSingleton<BurstService>();
-        services.AddHostedService(sp => sp.GetRequiredService<BurstService>());
-        services.AddHostedService<OrderSimulationService>();
+        services.AddSingleton<OrderSimulationService>()
+            .AddHostedService(sp => sp.GetRequiredService<OrderSimulationService>());
+        services.AddSingleton<BurstService>()
+            .AddHostedService(sp => sp.GetRequiredService<BurstService>());
         services.AddHostedService<OrderStatisticsService>();
 
         return services;
