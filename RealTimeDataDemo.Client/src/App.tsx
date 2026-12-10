@@ -8,7 +8,7 @@ const TABS = ['SignalR', 'Server Side Events', 'Comparison'] as const
 type Tab = (typeof TABS)[number]
 
 function App() {
-  const [tab, setTab] = useState<Tab>('Server Side Events')
+  const [tab, setTab] = useState<Tab>('SignalR')
 
   return (
     <div className="app">
